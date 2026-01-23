@@ -1,0 +1,107 @@
+###
+GET https://api.themoviedb.org/3/authentication
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0ZGJlZGNkNDBlNzY1MWM4NWVhOGFkZmMwNmY2MGQzYyIsIm5iZiI6MTc2NzgwNzg2NC45LCJzdWIiOiI2OTVlOWI3ODRjZmI0NjZhMzBkMDM3OWEiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.GjDnsC2D3uZwtjhPU7jPJoARyVfDYdF8l_yDQftgBcE
+accept: application/json
+
+###
+GET https://api.themoviedb.org/3/movie
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI0ZGJlZGNkNDBlNzY1MWM4NWVhOGFkZmMwNmY2MGQzYyIsIm5iZiI6MTc2NzgwNzg2NC45LCJzdWIiOiI2OTVlOWI3ODRjZmI0NjZhMzBkMDM3OWEiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.GjDnsC2D3uZwtjhPU7jPJoARyVfDYdF8l_yDQftgBcE
+accept: application/json
+
+###
+GET https://movies-ratings2.p.rapidapi.com/ratings?id=tt0111161 
+X-Rapidapi-Key: 4f991248a7msh5d6bbfb8513deaep18d28cjsn0f15385af57c
+X-Rapidapi-Host: movies-ratings2.p.rapidapi.com
+
+### Try 1: Original endpoint (currently returns 404)
+GET https://imdb236.p.rapidapi.com/api/imdb/cast/tt0111161/titles
+x-rapidapi-host: imdb236.p.rapidapi.com
+x-rapidapi-key: 4f991248a7msh5d6bbfb8513deaep18d28cjsn0f15385af57c
+
+### Try 2: Without /api prefix
+GET https://imdb236.p.rapidapi.com/imdb/cast/tt0111161/titles
+x-rapidapi-host: imdb236.p.rapidapi.com
+x-rapidapi-key: 4f991248a7msh5d6bbfb8513deaep18d28cjsn0f15385af57c
+
+### Try 3: Get title details instead
+GET https://imdb236.p.rapidapi.com/api/imdb/title/tt0111161
+x-rapidapi-host: imdb236.p.rapidapi.com
+x-rapidapi-key: 4f991248a7msh5d6bbfb8513deaep18d28cjsn0f15385af57c
+
+### Try 4: Alternative path structure
+GET https://imdb236.p.rapidapi.com/titles/tt0111161
+x-rapidapi-host: imdb236.p.rapidapi.com
+x-rapidapi-key: 4f991248a7msh5d6bbfb8513deaep18d28cjsn0f15385af57c
+
+### Try 5: Check API root/health
+GET https://imdb236.p.rapidapi.com/api/imdb/top250-movies 
+x-rapidapi-host: imdb236.p.rapidapi.com
+x-rapidapi-key: 4f991248a7msh5d6bbfb8513deaep18d28cjsn0f15385af57c
+
+###
+GET https://imdb236.p.rapidapi.com/api/imdb/top250-movies/tt0068646
+x-rapidapi-host: imdb236.p.rapidapi.com
+x-rapidapi-key: 4f991248a7msh5d6bbfb8513deaep18d28cjsn0f15385af57c
+
+### MOVIES - Sync from IMDb
+POST http://localhost:5050/api/sync/imdb
+
+### GENRES - Get All Genres
+GET http://localhost:5050/api/genres
+
+### MOVIES - Get All Movies
+GET http://localhost:5050/api/v1/movies/d66ce59b-2973-4fca-baa2-e35e6c130d4f
+
+### MOVIES - Get Movie by ID
+GET http://localhost:5050/api/v1/movies?page=2&limit=10
+  
+### MOVIES - Create Movie with Genre IDs
+POST http://localhost:5050/api/v1/movies
+Content-Type: application/json
+
+{
+  "imdbId": "tt1000051",
+  "title": "Alpha Movie",
+  "originalTitle": "Alpha Movie Original",
+  "description": "First test movie",
+  "releaseDate": "2025-12-20",
+  "startYear": 2025,
+  "runtimeMinutes": 110,
+  "contentRating": "PG-13",
+  "averageRating": 7.8,
+  "numVotes": 820,
+  "metascore": 78,
+  "isAdult": false,
+  "posterUrl": "https://example.com/poster1.jpg",
+  "trailerUrl": "https://youtube.com/watch?v=alpha",
+  "genreIds": [
+    "be64965e-c8b0-4c19-a9c7-f45b1533185f",
+    "54e12b09-6375-4b1a-9c2c-c7a417fb2354"
+  ]
+}
+
+
+### MOVIES - Update Movie with Genre IDs
+PUT http://localhost:5050/api/movies/YOUR_MOVIE_ID_HERE
+Content-Type: application/json
+
+{
+  "title": "Updated Movie Title",
+  "averageRating": 9.0,
+  "genreIds": ["GENRE_ID_3", "GENRE_ID_4"]
+}
+
+### MOVIES - Delete Movie
+DELETE http://localhost:5050/api/v1/movies/d66ce59b-2973-4fca-baa2-e35e6c130d4f
+
+### 
+GET http://localhost:5050/api/v1/dashboard/charts
+
+###
+GET http://localhost:5050/api/v1/dashboard/kpi
+
+### 
+GET http://localhost:5050/api/v1/dashboard/latest-movies
+
+###
+GET http://localhost:5050/api/v1/dashboard/summary
